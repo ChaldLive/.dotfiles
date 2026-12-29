@@ -1,0 +1,5 @@
+# Preferred editors
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+# vim: set ft=bash:

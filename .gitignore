@@ -1,40 +1,81 @@
-# Compiled Lua sources
-luac.out
+# ============================================================
+# Personal dotfiles
+# ============================================================
 
-# luarocks build files
-*.src.rock
-*.zip
-*.tar.gz
+# OS-generated files
+.DS_Store
+.AppleDouble
+Thumbs.db
+.directory
 
-# Object files
-*.o
-*.os
-*.ko
-*.obj
-*.elf
+# Editor backups and temporary files
+*~
+*.bak
+*.backup
+*.tmp
+*.swp
+*.swo
+*.swn
+*.orig
+*.rej
 
-# Precompiled Headers
-*.gch
-*.pch
+# Neovim
+Session.vim
+Sessionx.vim
+.netrwhist
+.luarc.json.local
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-*.def
-*.exp
+# Shell history
+.bash_history
+.zsh_history
+.history
+.lesshst
+.python_history
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+.ssh/
+.gnupg/
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+# Machine-specific configuration
+*.local
+*.local.*
+local/
+local.bash
+local.zsh
+
+# Runtime data
+*.log
+*.pid
+*.sock
+*.lock.tmp
+*.sqlite
+*.sqlite3
+*.db
+.cache/
+cache/
+logs/
+state/
+
+# Atuin
+history.db*
+records.db*
+key/ 
+
+# Development tools
+.idea/
+.vscode/
+node_modules/
+target/
+
+# Temporary experimentation
+scratch/
+tmp/

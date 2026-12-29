@@ -1,0 +1,25 @@
+# Shell configuration
+alias reload='source ~/.bashrc'
+alias ra='source ~/.config/shell/aliases'
+alias bashconfig='nvim ~/.bashrc'
+alias shellconfig='nvim ~/.config/shell/aliases'
+
+# Git
+alias lg='lazygit'
+
+# Neovim + Snacks picker
+alias nvr='nvim "+lua Snacks.picker.recent()"'
+alias nvg='nvim "+lua Snacks.picker.grep()"'
+alias nvf='nvim "+lua Snacks.picker.files()"'
+alias nvd='nvim -d'
+
+# Omarchy
+alias dockhide='omarchy dock autohide on'
+alias dockshow='omarchy dock autohide off'
+
+# Hyprland
+alias hyprreload='hyprctl reload'
+alias hyprkeys='hyprctl binds'
+
+# vim: set ft=bash:
+

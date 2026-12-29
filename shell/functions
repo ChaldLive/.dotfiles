@@ -1,0 +1,120 @@
+
+#-------------------------------------------
+# General text search method. using fzf and
+# bat as a file viewer. nvim as default for
+# opening a selected file.
+#
+# Yazi: change to the selected directory on exit
+y() {
+    local tmp cwd
+
+    tmp="$(mktemp -t 'yazi-cwd.XXXXXX')" || return 1
+
+    yazi "$@" --cwd-file="$tmp"
+
+    if cwd="$(<"$tmp")" && [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
+        builtin cd -- "$cwd"
+    fi
+
+    rm -f -- "$tmp"
+}
+txtsx() {
+  if (($# == 0)); then
+    printf 'Usage: abbsearch <search words...>\n' >&2
+    return 2
+  fi
+
+  rg -i --line-number --with-filename --color=never -- "$*" |
+    sort -t: -k2,2nr |
+    fzf --delimiter=: \
+      --preview 'line={2}; start=$((line > 6 ? line - 6 : 1)); end=$((line + 6)); bat --color=always --style=numbers --paging=never --highlight-line "$line" --line-range "$start:$end" -- {1}' \
+      --preview-window='right:60%:wrap' \
+      --bind 'enter:become(nvim +{2} -- {1}),ctrl-y:execute-silent(printf %s {1} | wl-copy)'
+}
+#-------------------------------------------
+#  Some lua hous keeping
+#
+nvlua() {
+  local dir="$HOME/.config/nvim"
+  local file
+
+  file=$(cd "$dir" && find . -type f -name '*.lua' |
+    fzf --reverse \
+        --height=100% \
+        --prompt="Neovim Lua > " \
+        --preview="bat --color=always --style=numbers '$dir'/{}" \
+        --preview-window="right:70%:wrap")
+
+  [[ -n "$file" ]] && bat "$dir/$file"
+}
+
+#
+#
+# Function navigating all my cheatsheats
+# --------------------------------------------
+
+cheat() {
+  local dir="$HOME/Work/cheatsheats"
+  local theme="$HOME/.config/glow/themes/catppuccin-mocha.json"
+  local file
+
+  file=$(cd "$dir" && find . -type f -name '*.md' |
+    fzf --reverse \
+        --height=100% \
+        --prompt="Cheatsheet > " \
+        --preview="glow -s '$theme' '$dir'/{}" \
+        --preview-window="right:70%:wrap")
+
+  [[ -n "$file" ]] && glow -p "$dir/$file"
+}
+
+#
+# 
+# Funtion for navigating the Alice Bailer books.
+#
+abb() {
+  local dir="$HOME/OneDrive/SpiritualWork/Books/txt"
+
+  (
+    cd "$dir" || exit
+
+    fzf --ansi --reverse --disabled \
+      --prompt="Bailey Search > " \
+      --delimiter ':' \
+      --bind 'start:reload:rg --column --line-number --no-heading --color=always --smart-case --glob "*.txt" -- {q} || true' \
+      --bind 'change:reload:sleep 0.1; rg --column --line-number --no-heading --color=always --smart-case --glob "*.txt" -- {q} || true' \
+      --preview 'bat --color=always --style=numbers --highlight-line {2} {1}' \
+      --preview-window 'right:60%:wrap:+{2}-10' \
+      --bind 'enter:become(nvim +{2} {1})'
+  )
+}
+
+# 
+# Funtion launcing nvim in solve diff mode 
+#
+nvmerge() {
+    if (( $# != 2 )); then
+        printf 'Usage: nvmerge <original> <revised>\n' >&2
+        return 2
+    fi
+
+    local original="$1"
+    local revised="$2"
+
+    # Remaining implementation
+}
+#
+# Some cool git repo browsing stuff
+#
+gitbrowse() {
+  local repo="${1:-.}"
+  local ref="${2:-HEAD}"
+
+  git --git-dir="$repo" ls-tree -r --name-only "$ref" |
+    fzf --reverse \
+        --prompt="Repository > " \
+        --preview="git --git-dir='$repo' show '$ref':{} |
+          bat --color=always --style=plain --file-name={}" \
+        --preview-window="right:75%:wrap"
+}
+# vim: set ft=zsh:
